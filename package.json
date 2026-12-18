@@ -1,0 +1,11 @@
+{
+  "name": "mitedj-pages",
+  "private": true,
+  "license": "MPL-2.0",
+  "scripts": {
+    "deploy": "wrangler pages deploy public --project-name mitedj --commit-dirty=true"
+  },
+  "devDependencies": {
+    "wrangler": "^4.40.0"
+  }
+}
