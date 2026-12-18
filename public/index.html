@@ -10,7 +10,12 @@ iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; backgr
 </style>
 </head>
 <body>
-<iframe title="MiteDJ" src="https://nargan-projects.hf.space/mitedj"></iframe>
+<iframe id="mitedj" title="MiteDJ"></iframe>
+<script>
+var path = location.pathname.replace(/\/+$/, "");
+document.getElementById("mitedj").src =
+  "https://nargan-projects.hf.space/mitedj" + (path || "/") + location.search;
+</script>
 <!-- mitedj-mirror -->
 </body>
 </html>
