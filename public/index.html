@@ -18,7 +18,7 @@ var ROOM = /^\/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 var frame = document.getElementById("mitedj");
 
 function pagePath(pathname) {
-  var path = String(pathname || "/").replace(/\/+$/, "");
+  var path = String(pathname || "/").replace(/\/+$/, "").toLowerCase();
   return path || "/";
 }
 
@@ -33,6 +33,9 @@ function frameSrc(path) {
 function loadFrame(path) {
   var next = pagePath(path);
   if (!allowed(next)) next = "/";
+  if ((location.pathname.replace(/\/+$/, "") || "/") !== next) {
+    history.replaceState(null, "", next + location.search);
+  }
   var want = frameSrc(next);
   if (frame.getAttribute("src") !== want) frame.src = want;
   return next;
