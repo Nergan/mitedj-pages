@@ -13,9 +13,47 @@ iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; backgr
 <body>
 <iframe id="mitedj" title="MiteDJ"></iframe>
 <script>
-var path = location.pathname.replace(/\/+$/, "");
-document.getElementById("mitedj").src =
-  "https://nargan-projects.hf.space/mitedj" + (path || "/") + location.search;
+var ORIGIN = "https://nargan-projects.hf.space";
+var ROOM = /^\/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+var frame = document.getElementById("mitedj");
+
+function pagePath(pathname) {
+  var path = String(pathname || "/").replace(/\/+$/, "");
+  return path || "/";
+}
+
+function allowed(path) {
+  return path === "/" || ROOM.test(path);
+}
+
+function frameSrc(path) {
+  return ORIGIN + "/mitedj" + (path === "/" ? "/" : path) + location.search;
+}
+
+function loadFrame(path) {
+  var next = pagePath(path);
+  if (!allowed(next)) next = "/";
+  var want = frameSrc(next);
+  if (frame.getAttribute("src") !== want) frame.src = want;
+  return next;
+}
+
+window.addEventListener("message", function (event) {
+  if (event.origin !== ORIGIN) return;
+  var data = event.data;
+  if (!data || data.source !== "mitedj" || typeof data.path !== "string") return;
+  var next = pagePath(data.path);
+  if (!allowed(next)) return;
+  if (pagePath(location.pathname) !== next) {
+    history.pushState(null, "", next + location.search);
+  }
+});
+
+window.addEventListener("popstate", function () {
+  loadFrame(location.pathname);
+});
+
+loadFrame(location.pathname);
 </script>
 <!-- mitedj-mirror -->
 </body>
